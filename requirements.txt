@@ -1,0 +1,9 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+pydantic>=2.8.0
+numpy>=1.26.0
+soundfile>=0.12.1
+# Install a CUDA-compatible torch build separately using https://pytorch.org/get-started/locally/
+# Chatterbox is installed from its upstream package:
+chatterbox-tts
