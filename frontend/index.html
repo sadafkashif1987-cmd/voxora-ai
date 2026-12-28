@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0c16">
+  <title>Voxora AI — Voice Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">V</span><span>voxora<span class="brand-ai">.ai</span></span></a>
+  <span class="local-pill"><i></i> LOCAL STUDIO</span>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div class="eyebrow"><span class="spark">✦</span> PERSONAL VOICE STUDIO</div>
+    <h1>Words in <span>your voice.</span></h1>
+    <p class="sub">Turn your own voice into natural speech. Create, pause, resume and download — all on your computer.</p>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div class="step">01</div><div><h2>Your voice sample</h2><p>Upload a clear recording or record one now.</p></div></div>
+    <div class="voice-actions">
+      <label class="upload-card" for="voiceFile"><span class="action-icon">↥</span><b>Upload audio</b><small>WAV, MP3, M4A, OGG · up to 50 MB</small><input id="voiceFile" type="file" accept="audio/*"></label>
+      <button class="upload-card record-card" id="recordBtn" type="button"><span class="action-icon">◉</span><b id="recordLabel">Record voice</b><small id="recordHint">Use your microphone</small></button>
+    </div>
+    <div id="voiceStatus" class="status-line">No voice sample selected yet.</div>
+    <div class="field-row">
+      <label for="language">Speech language</label>
+      <select id="language"><option value="en">English</option><option value="hi">Hindi</option></select>
+    </div>
+    <div id="voiceList" class="voice-list"></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div class="step">02</div><div><h2>Your script</h2><p>Paste your text. Long scripts are split into resumable chunks.</p></div></div>
+    <textarea id="script" placeholder="Type or paste your script here…&#10;&#10;For example: Hello! Welcome to my voice studio." spellcheck="true"></textarea>
+    <div class="text-meta"><span id="charCount">0 characters</span><span id="chunkCount">0 chunks · approx. 0 min</span></div>
+    <div class="notice"><span>✦</span><span>Long text is processed in the background. Completed chunks are saved automatically, so you can resume a paused or interrupted job.</span></div>
+    <label class="consent"><input id="consent" type="checkbox"><span>This is my voice, or I have permission to use it. I will not use generated audio for impersonation, fraud, or deception.</span></label>
+    <button id="generateBtn" class="primary-btn" type="button"><span>Generate speech</span><b>↗</b></button>
+    <p class="fineprint">No credits or subscription plans. Processing happens on your own machine. The model's built-in audio watermark is retained.</p>
+  </section>
+
+  <section class="panel progress-panel" id="activePanel" hidden>
+    <div class="section-head"><div class="step">03</div><div><h2>Generation progress</h2><p id="jobStatus">Preparing your job…</p></div></div>
+    <div class="progress-top"><b id="progressPct">0%</b><span id="eta">Estimating time…</span></div>
+    <div class="progress-track"><div id="progressFill"></div></div>
+    <div class="progress-bottom"><span id="chunkProgress">0 / 0 chunks</span><span id="jobState">Queued</span></div>
+    <div class="job-actions">
+      <button class="secondary-btn" id="pauseBtn">Pause</button><button class="secondary-btn" id="resumeBtn">Resume</button><button class="danger-btn" id="cancelBtn">Cancel</button>
+    </div>
+    <div id="resultAudio" class="result-audio"></div>
+  </section>
+
+  <section class="panel history-panel">
+    <div class="section-head"><div class="step">↻</div><div><h2>Your generations</h2><p>Saved locally on this computer.</p></div></div>
+    <div id="history"><p class="empty">Your completed and recent jobs will appear here.</p></div>
+  </section>
+
+  <section class="privacy">
+    <h3>Privacy & responsible use</h3>
+    <p>Voice samples and generated audio are stored locally in this project's <code>data</code> folder. Delete them whenever you wish. Only clone your own voice or a voice you have explicit permission to use. Impersonation, fraud, and deceptive use are prohibited. Synthetic audio retains the model's built-in watermark.</p>
+  </section>
+  <footer>VOXORA AI <span>·</span> PRIVATE BY DESIGN</footer>
+</main>
+<script src="/app.js"></script>
+</body></html>
